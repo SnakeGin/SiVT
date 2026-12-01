@@ -4,7 +4,7 @@
   <a href="https://ieeexplore.ieee.org/document/11729937">
     <img src="https://img.shields.io/badge/Paper-PDF-red">
   </a>
-  <a href="#">
+  <a href="https://ieeexplore.ieee.org/xpl/conhome/11728400/proceeding">
     <img src="https://img.shields.io/badge/Venue-IJCNN%202026-green">
   </a>
 </p>
