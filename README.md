@@ -152,7 +152,7 @@ We sincerely thank the following open-source projects for their contributions to
 
 ## 📜 License
 
-SiVT code is released under the [Apache License 2.0](LICENSE). Vendored RAFT source retains its BSD 3-Clause license. See [Third-party notices](THIRD_PARTY_NOTICES.md) for upstream source attributions and model terms.
+SiVT code is released under the [Apache License 2.0](LICENSE).
 
 ## 📧 Contact
 
