@@ -112,7 +112,6 @@ The commands below explicitly select `data/train` and `data/test`. Set `--data-d
 ├── README.md                         # Paper overview and quick setup
 ├── CITATION.cff                      # Machine-readable citation metadata
 ├── LICENSE                           # Project license
-├── THIRD_PARTY_NOTICES.md            # Third-party source notices
 ├── DEPLOYMENT_GUIDE.md               # Step-by-step deployment guide
 ├── preprocess_svo.py                 # Video-to-SVO entry point
 ├── extract_features.py               # SVO-to-feature dataset entry point
