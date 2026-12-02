@@ -246,7 +246,7 @@ python -u preprocess_svo.py \
   --frame-size 224 \
   --iters 20 \
   --flow-batch-size 64 \
-  --seed 42
+  --seed xx
 ```
 
 One RAFT worker is started per selected GPU. Workers process disjoint video shards. Every adjacent frame pair is preserved within each video. No `torchrun` command is needed.
@@ -283,7 +283,7 @@ python -u train.py \
   --patience 8 \
   --validation-fraction 0.075 \
   --test-fraction 0.075 \
-  --seed 42
+  --seed xx
 ```
 
 Training uses stratified 85%/7.5%/7.5% splits. The standardizer is fitted only on training features and is saved with the classifier. Optimization uses AdamW and BCEWithLogitsLoss with `pos_weight=n_real/n_fake`; validation AUC controls learning-rate scheduling, early stopping, and checkpoint selection. The best validation checkpoint is evaluated on the internal test set at a classification threshold of 0.5.
@@ -302,7 +302,7 @@ python -u preprocess_svo.py \
   --frame-size 224 \
   --iters 20 \
   --flow-batch-size 64 \
-  --seed 42
+  --seed xx
 ```
 
 **7. Extract independent-test features.**
@@ -374,7 +374,6 @@ For MLLM extraction, `--gpus-per-model` defaults to all selected devices and mus
 | `--patience` | `8` | Early stopping patience. |
 | `--validation-fraction` | `0.075` | Validation fraction of the training-source archive. |
 | `--test-fraction` | `0.075` | Internal test fraction of that archive. |
-| `--seed` | `42` | Reproducible frame selection and classifier splitting/training. |
 | `--limit` | All videos | Process a prefix of videos for a preprocessing/extraction check. |
 | `--no-svo` | Disabled | Frame-only ablation, omitting optical-flow elements during extraction. |
 | `--no-alignment` | Disabled | Ablation omitting timestamp/comma alignment text. |
