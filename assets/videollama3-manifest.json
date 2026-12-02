@@ -1,0 +1,168 @@
+{
+  "repo_id": "DAMO-NLP-SG/VideoLLaMA3-7B",
+  "revision": "d5b763e368861e7f5096e7ff1b49f92fbccf8ae6",
+  "files": [
+    {
+      "type": "file",
+      "oid": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size": 1519,
+      "path": ".gitattributes"
+    },
+    {
+      "type": "file",
+      "oid": "c3a6ec2b1e4a9b96d16fb9693d66448828c9ca28",
+      "size": 5972,
+      "path": "README.md"
+    },
+    {
+      "type": "file",
+      "oid": "066b1421f76beca53bde9481638b4826054c122f",
+      "size": 684,
+      "path": "added_tokens.json"
+    },
+    {
+      "type": "file",
+      "oid": "f67d31e44cc5c21bd8f1b7b26d27417e98691e6b",
+      "size": 2141,
+      "path": "chat_template.json"
+    },
+    {
+      "type": "file",
+      "oid": "a5b54001faaa818772e4ab6274e95383186c431a",
+      "size": 1224,
+      "path": "config.json"
+    },
+    {
+      "type": "file",
+      "oid": "70cc7c7620eb451ae84d4bb79a6e0845a6c9b4df",
+      "size": 2477,
+      "path": "configuration_videollama3.py"
+    },
+    {
+      "type": "file",
+      "oid": "9bd0decacc5c352b38c3249d1556dd91c6848fa8",
+      "size": 1755,
+      "path": "configuration_videollama3_encoder.py"
+    },
+    {
+      "type": "file",
+      "oid": "2e995d693e130e3e92b87ff760bbe99ccdc54ea0",
+      "size": 243,
+      "path": "generation_config.json"
+    },
+    {
+      "type": "file",
+      "oid": "91099b890869d0a0b1834a313fc6d107bdd8ab3f",
+      "size": 21942,
+      "path": "image_processing_videollama3.py"
+    },
+    {
+      "type": "file",
+      "oid": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853,
+      "path": "merges.txt"
+    },
+    {
+      "type": "file",
+      "oid": "4e104292ea96fcd108773e27c3d1034c991958f0",
+      "size": 4877660776,
+      "lfs": {
+        "oid": "cf34749d69dab7940984ef88be8a33e161e467809c0aacf8825ac7de0a841cf6",
+        "size": 4877660776,
+        "pointerSize": 135
+      },
+      "xetHash": "8201fb307fe35a03df707596ab026535b4beb74de68fcf3a76427a963f63bc1e",
+      "path": "model-00001-of-00004.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "b891aa36621191db7703ef853de00d8a7cfc97a5",
+      "size": 4932751008,
+      "lfs": {
+        "oid": "0ff2ad8aea2d46c9a2f215a781975144a09de6c1d9a8225d71da130913c34f4a",
+        "size": 4932751008,
+        "pointerSize": 135
+      },
+      "xetHash": "5429a3222dd6a235591bf212c33e0288aa0c58d103ea57dce588d0efcdecc846",
+      "path": "model-00002-of-00004.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "2395ef2707dfa13acdcdbf01bcb8c01bf1d46648",
+      "size": 4992883728,
+      "lfs": {
+        "oid": "bd3e1c5410fb5b59e26fab11ea36d594a8ff0e11ff9fa56853c8f50a9ec3f61f",
+        "size": 4992883728,
+        "pointerSize": 135
+      },
+      "xetHash": "8a23eef296a30c9aa940624f8490de0f1f2151c198bb6eeb52cbc63ef3d4b939",
+      "path": "model-00003-of-00004.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "f28bb6cce4557c16a2f4aa57ea6db416671c86ca",
+      "size": 1286291720,
+      "lfs": {
+        "oid": "47e9f7d43163f99f20820ae8f6a95c8440cc66d195b75aa6a662372cacfc9bfb",
+        "size": 1286291720,
+        "pointerSize": 135
+      },
+      "xetHash": "b8fa9964bf77d0d97de3a3d00353e8fe0dec3791ae7a0877e5c9682bfde9ae7b",
+      "path": "model-00004-of-00004.safetensors"
+    },
+    {
+      "type": "file",
+      "oid": "596eaa3c7d781aeab36fc27a7f396827be8b4ca6",
+      "size": 72224,
+      "path": "model.safetensors.index.json"
+    },
+    {
+      "type": "file",
+      "oid": "1d72a96961bef654b467a0bbfb9bab20e3bad338",
+      "size": 17780,
+      "path": "modeling_videollama3.py"
+    },
+    {
+      "type": "file",
+      "oid": "8ce6f86eb9763de6ad86f66f94aea99a6d35412d",
+      "size": 21833,
+      "path": "modeling_videollama3_encoder.py"
+    },
+    {
+      "type": "file",
+      "oid": "067f85616904a5313af095dfde820ee42654763a",
+      "size": 596,
+      "path": "preprocessor_config.json"
+    },
+    {
+      "type": "file",
+      "oid": "0f3b28b868e9616afa3ef47fc58994ce4c89d135",
+      "size": 39086,
+      "path": "processing_videollama3.py"
+    },
+    {
+      "type": "file",
+      "oid": "379794013adc490b089027c06a72663e4c0c6d2d",
+      "size": 229,
+      "path": "processor_config.json"
+    },
+    {
+      "type": "file",
+      "oid": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613,
+      "path": "special_tokens_map.json"
+    },
+    {
+      "type": "file",
+      "oid": "c765d2ec9fcd7008d21010e9354275da5312d710",
+      "size": 7501,
+      "path": "tokenizer_config.json"
+    },
+    {
+      "type": "file",
+      "oid": "6bce3a0a3866c4791a74d83d78f6824c3af64ec3",
+      "size": 3383407,
+      "path": "vocab.json"
+    }
+  ]
+}

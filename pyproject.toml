@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sivt"
+version = "0.1.0"
+description = "Sentence-inspired video tokenization for generated video detection"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["sivt", "Raft", "Raft.core", "Raft.core.utils"]
+
+[tool.setuptools.package-dir]
+sivt = "src/sivt"
+Raft = "Raft"
+
+[tool.setuptools.package-data]
+Raft = ["LICENSE"]
