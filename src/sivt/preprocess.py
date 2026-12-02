@@ -70,13 +70,15 @@ def main():
     parser.add_argument("--iters", type=int, default=20)
     parser.add_argument("--flow-batch-size", type=int, default=32,
                         help="Adjacent frame pairs per RAFT forward; CUDA OOM retries with smaller batches")
-    parser.add_argument("--seed", type=int, default=42, help="Reproducible contiguous-window start")
+    parser.add_argument("--seed", type=int, required=True, help="User-selected seed for contiguous-window sampling; no default")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--devices", nargs="+", help="One device per worker, e.g. cuda:0 cuda:1")
     parser.add_argument("--workers", type=int,
                         help="Number of video workers; defaults to the number of --devices")
     parser.add_argument("--limit", type=int, help="Process only this many videos for a smoke run")
     args = parser.parse_args()
+    if not 0 <= args.seed < 2**32:
+        parser.error("--seed must be an integer in [0, 2**32)")
     if args.num_frames < 2 or args.frame_size < 128 or args.iters < 1:
         parser.error("Require num-frames>=2, frame-size>=128 and iters>=1")
     if args.flow_batch_size < 1:

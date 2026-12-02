@@ -1,7 +1,11 @@
 """CPU regressions for temporal ordering, RGB handling, and classifier training."""
+from contextlib import redirect_stderr
+from io import StringIO
+import sys
 import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 import cv2
 import numpy as np
@@ -14,8 +18,27 @@ from sivt.training import batches
 from sivt.video import (build_svo_sequence, sample_frames, svo_timestamps,
                         sample_contiguous_frames, validate_contiguous_svo)
 
+# Synthetic fixture seed; unrelated to research runs.
+TEST_SEED = int.from_bytes(b"SiVT", "big")
+
 
 class PipelineTests(unittest.TestCase):
+    def test_cli_requires_a_user_seed_and_rejects_invalid_ranges(self):
+        from sivt.preprocess import main as preprocess_main
+        from sivt.training import train_main
+
+        for entrypoint in (preprocess_main, train_main):
+            for arguments, expected in (([], "required"),
+                                        (["--seed", "-1"], "[0, 2**32)"),
+                                        (["--seed", str(2**32)], "[0, 2**32)")):
+                with self.subTest(entrypoint=entrypoint.__name__, arguments=arguments):
+                    stderr = StringIO()
+                    with patch.object(sys, "argv", ["sivt", *arguments]), redirect_stderr(stderr):
+                        with self.assertRaises(SystemExit) as error:
+                            entrypoint()
+                    self.assertEqual(error.exception.code, 2)
+                    self.assertIn(expected, stderr.getvalue())
+
     def test_alignment_at_original_second_boundary(self):
         frames = np.stack([np.full((128, 128, 3), v, np.uint8) for v in (10, 20, 30)])
         flows = np.stack([np.full((128, 128, 3), v, np.uint8) for v in (11, 21)])
@@ -56,13 +79,15 @@ class PipelineTests(unittest.TestCase):
             for index in range(10):
                 writer.write(np.full((128, 128, 3), (0, 0, index * 20), np.uint8))
             writer.release()
-            rgb, times, indices, total, fps = sample_contiguous_frames(path, 4, 128, seed=42)
+            with self.assertRaisesRegex(ValueError, "seed or start_frame"):
+                sample_contiguous_frames(path, 4, 128)
+            rgb, times, indices, total, fps = sample_contiguous_frames(path, 4, 128, seed=TEST_SEED)
             self.assertEqual(total, 10)
             self.assertEqual(len(rgb), 4)
             np.testing.assert_array_equal(np.diff(indices), np.ones(3, dtype=np.int64))
             np.testing.assert_allclose(times, indices / fps)
             np.testing.assert_allclose(rgb[:, :, :, 0].mean(axis=(1, 2)), indices * 20, atol=3)
-            _, _, repeated, _, _ = sample_contiguous_frames(path, 4, 128, seed=42)
+            _, _, repeated, _, _ = sample_contiguous_frames(path, 4, 128, seed=TEST_SEED)
             np.testing.assert_array_equal(indices, repeated)
             whole, whole_times, whole_indices, _, _ = sample_contiguous_frames(path, 512, 128)
             self.assertEqual(len(whole), 10)
@@ -84,7 +109,7 @@ class PipelineTests(unittest.TestCase):
             validate_contiguous_svo(images, times, indices, {**metadata, "sampling": "uniform"})
 
     def test_classifier_updates_and_single_example_evaluation(self):
-        torch.manual_seed(42)
+        torch.manual_seed(TEST_SEED)
         model = VideoMLP(16, (8, 4), dropout=0)
         features = torch.randn(6, 16)
         target = torch.tensor([0., 1., 0., 1., 0., 1.])

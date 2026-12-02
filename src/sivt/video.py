@@ -23,7 +23,7 @@ def discover_videos(root):
     return samples
 
 
-def sample_frames(video_path, num_frames=512, frame_size=224, seed=42, start_frame=None):
+def sample_frames(video_path, num_frames=512, frame_size=224, seed=None, start_frame=None):
     """Compatibility API for the contiguous sampler."""
     frames, times, indices, _, fps = sample_contiguous_frames(
         video_path, num_frames, frame_size, seed, start_frame)
@@ -35,8 +35,8 @@ def sample_seed(relative_path, seed):
     return seed + int(hashlib.sha256(str(relative_path).encode()).hexdigest()[:8], 16)
 
 
-def sample_contiguous_frames(video_path, num_frames=512, frame_size=224, seed=42, start_frame=None):
-    """Read one contiguous original-frame window; short videos are kept whole."""
+def sample_contiguous_frames(video_path, num_frames=512, frame_size=224, seed=None, start_frame=None):
+    """Read a contiguous window using an explicit seed or start; keep short videos whole."""
     if num_frames < 2 or frame_size < 128:
         raise ValueError("Require num_frames>=2 and frame_size>=128")
     cap = cv2.VideoCapture(str(video_path))
@@ -48,6 +48,8 @@ def sample_contiguous_frames(video_path, num_frames=512, frame_size=224, seed=42
         if total < 2 or not np.isfinite(fps) or fps <= 0:
             raise ValueError(f"Invalid video: frames={total}, fps={fps}: {video_path}")
         count = min(num_frames, total)
+        if seed is None and start_frame is None and total > count:
+            raise ValueError("Provide a seed or start_frame to select a contiguous window")
         start = random.Random(seed).randint(0, total - count) if start_frame is None else start_frame
         if not 0 <= start <= total - count:
             raise ValueError(f"Invalid contiguous-window start: {start}")

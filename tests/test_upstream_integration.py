@@ -17,6 +17,9 @@ import torch
 
 from sivt.paths import MODEL
 
+# Synthetic fixture seed; unrelated to research runs.
+TEST_SEED = int.from_bytes(b"SiVT", "big")
+
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 
@@ -57,7 +60,7 @@ class UpstreamTests(unittest.TestCase):
                 path.parent.mkdir(exist_ok=True)
                 metadata = {"sampling": "contiguous", "source_total_frames": 2,
                             "requested_num_frames": 512, "num_frames": 2, "start_frame": 0,
-                            "fps": 25, "frame_size": 128, "iters": 2, "seed": 42, "raft_sha256": "fixture"}
+                            "fps": 25, "frame_size": 128, "iters": 2, "seed": TEST_SEED, "raft_sha256": "fixture"}
                 np.savez(path, images=np.full((3, 128, 128, 3), index * 50, np.uint8),
                          timestamps=svo_timestamps([0, .04]), frame_indices=[0, 1],
                          label=index % 2, filename=f"video-{index}.mp4", metadata=json.dumps(metadata))
@@ -106,7 +109,7 @@ class UpstreamTests(unittest.TestCase):
         vision.num_attention_heads = 4
         vision.num_hidden_layers = 1
         config.use_token_compression = False
-        torch.manual_seed(42)
+        torch.manual_seed(TEST_SEED)
         model = AutoModelForCausalLM.from_config(config, trust_remote_code=True, attn_implementation="sdpa")
         model.eval().requires_grad_(False)
         return model, processor
@@ -165,7 +168,7 @@ class UpstreamTests(unittest.TestCase):
                 source.mkdir(parents=True)
                 metadata = {"sampling": "contiguous", "source_total_frames": count,
                             "requested_num_frames": 512, "num_frames": count, "start_frame": 0,
-                            "fps": 25, "frame_size": 128, "iters": 2, "seed": 42, "raft_sha256": "fixture"}
+                            "fps": 25, "frame_size": 128, "iters": 2, "seed": TEST_SEED, "raft_sha256": "fixture"}
                 np.savez(source / "video.npz", images=np.zeros((2*count-1,128,128,3),np.uint8),
                          timestamps=svo_timestamps(np.arange(count)/25), frame_indices=np.arange(count),
                          label=label, filename=f"{source.name}/video.mp4", metadata=json.dumps(metadata))
@@ -193,7 +196,7 @@ class UpstreamTests(unittest.TestCase):
         with strict_fp32_reference():
             model, processor = self.tiny_model(num_layers=devices)
             model = model.to("cuda:0")
-            images = np.random.default_rng(42).integers(0, 256, (3, 128, 128, 3), dtype=np.uint8)
+            images = np.random.default_rng(TEST_SEED).integers(0, 256, (3, 128, 128, 3), dtype=np.uint8)
             times = [0.96, 0.96, 1.0]
             inputs, _ = build_inputs(processor, images, times)
             gpu_inputs = {k: v.to("cuda:0") if isinstance(v, torch.Tensor) else v for k, v in inputs.items()}

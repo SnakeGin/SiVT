@@ -23,6 +23,9 @@ from sivt.training import train_main, eval_main, load_features
 from sivt.video import svo_timestamps
 from sivt.workers import run_workers
 
+# Synthetic fixture seed; unrelated to research runs.
+TEST_SEED = int.from_bytes(b"SiVT", "big")
+
 
 def write_shard(index, count, directory):
     for item in range(9)[index::count]:
@@ -52,7 +55,7 @@ class WorkerTests(unittest.TestCase):
                 writer.release()
             argv = ["preprocess_svo.py", "--data-dir", str(root/"videos"), "--output-dir", str(root/"svo"),
                     "--devices", "cuda:0", "cuda:1", "--frame-size", "128", "--iters", "2",
-                    "--num-frames", "512", "--flow-batch-size", "2"]
+                    "--num-frames", "512", "--flow-batch-size", "2", "--seed", str(TEST_SEED)]
             with patch.object(sys, "argv", argv):
                 main()
             devices = set()
@@ -65,7 +68,7 @@ class WorkerTests(unittest.TestCase):
 
     @unittest.skipUnless(torch.cuda.device_count() >= 2, "Requires two visible GPUs")
     def test_data_parallel_training_and_single_gpu_checkpoint(self):
-        torch.manual_seed(42)
+        torch.manual_seed(TEST_SEED)
         core = VideoMLP(16, (8, 4), dropout=0).to("cuda:0")
         model, core = wrap_data_parallel(core, ["cuda:0", "cuda:1"])
         features = torch.randn(8, 16, device="cuda:0")
@@ -115,9 +118,9 @@ class WorkerTests(unittest.TestCase):
             def sequence(self, frames):
                 return np.zeros((len(frames) - 1, *frames.shape[1:]), np.uint8)
 
-        args = Namespace(iters=2, flow_batch_size=2, num_frames=4, frame_size=128, seed=42)
+        args = Namespace(iters=2, flow_batch_size=2, num_frames=4, frame_size=128, seed=TEST_SEED)
         settings = {"sampling": "contiguous", "requested_num_frames": 4, "frame_size": 128,
-                    "iters": 2, "seed": 42, "raft_sha256": "fixture"}
+                    "iters": 2, "seed": TEST_SEED, "raft_sha256": "fixture"}
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             samples = []
@@ -185,7 +188,7 @@ class WorkerTests(unittest.TestCase):
     def test_train_and_external_evaluation_use_portable_checkpoint(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            rng = np.random.default_rng(42)
+            rng = np.random.default_rng(TEST_SEED)
             for stem, count in (("train", 40), ("external", 8)):
                 np.savez(root/f"{stem}.npz", representations=rng.normal(size=(count, 16)).astype(np.float32),
                          labels=np.arange(count) % 2, filenames=[f"{stem}/{i:03}.mp4" for i in reversed(range(count))],
@@ -194,7 +197,8 @@ class WorkerTests(unittest.TestCase):
             self.assertEqual(names.tolist(), sorted(names))
             argv = ["train.py", "--features", str(root/"train.npz"), "--output-dir", str(root/"model"),
                     "--epochs", "2", "--batch-size", "8", "--hidden-dims", "8", "4",
-                    "--validation-fraction", ".2", "--test-fraction", ".2", "--devices", "cpu"]
+                    "--validation-fraction", ".2", "--test-fraction", ".2", "--devices", "cpu",
+                    "--seed", str(TEST_SEED)]
             with patch.object(sys, "argv", argv):
                 train_main()
             saved = torch.load(root/"model/best.pt", weights_only=True)

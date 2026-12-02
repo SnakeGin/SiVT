@@ -8,6 +8,9 @@ import torch
 from sivt.flow import FlowEstimator
 from sivt.paths import RAFT_WEIGHTS
 
+# Synthetic fixture seed; unrelated to research runs.
+TEST_SEED = int.from_bytes(b"SiVT", "big")
+
 
 class FlowBatchTests(unittest.TestCase):
     @unittest.skipUnless(RAFT_WEIGHTS.is_file(), "Download RAFT checkpoint first")
@@ -15,7 +18,7 @@ class FlowBatchTests(unittest.TestCase):
         from Raft.core.utils.utils import InputPadder
         from Raft.core.utils.flow_viz import flow_to_image
         estimator = FlowEstimator(device="cpu", iters=3, batch_size=2)
-        rng = np.random.default_rng(42)
+        rng = np.random.default_rng(TEST_SEED)
         frame = rng.integers(0, 256, (130, 134, 3), dtype=np.uint8)
         frames = np.stack([np.roll(frame, shift=i, axis=1) for i in range(4)])
         tensors = estimator._to_tensor(frames)

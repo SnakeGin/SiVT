@@ -67,11 +67,14 @@ def train_main():
     parser.add_argument("--patience", type=int, default=8)
     parser.add_argument("--validation-fraction", type=float, default=0.075)
     parser.add_argument("--test-fraction", type=float, default=0.075)
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--seed", type=int, required=True,
+                        help="User-selected seed for splitting and training; no default")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--devices", nargs="+",
                         help="Optional DataParallel devices, e.g. cuda:0 cuda:1")
     args = parser.parse_args()
+    if not 0 <= args.seed < 2**32:
+        parser.error("--seed must be an integer in [0, 2**32)")
     if args.epochs < 1 or args.batch_size < 2 or args.patience < 1:
         parser.error("Need epochs>=1, batch-size>=2, patience>=1")
     v, t = args.validation_fraction, args.test_fraction
