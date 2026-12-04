@@ -39,7 +39,7 @@ SiVT introduces **Sentence-Inspired Video Tokenization** for AI-generated video 
 * **Cross-Modal Inference**: These structured sequences are jointly embedded with textual probes into a frozen **VideoLLaMA3** backbone to extract high-level semantic features.
 * **Authenticity Classification**: A lightweight, trainable **MLP classifier** processes the final hidden states to predict whether the video is **Real** or **AI-generated**.
 
-## Deployment
+## ⚙️ Deployment
 
 The pipeline has four stages: **SVO reconstruction → feature extraction → classifier training → evaluation**. The following sections cover the main setup steps; the **[Deployment Guide](DEPLOYMENT_GUIDE.md)** provides complete commands, parameter descriptions, and cache handling.
 
@@ -154,26 +154,20 @@ We sincerely thank the following open-source projects for their contributions to
 
 SiVT code is released under the [Apache License 2.0](LICENSE).
 
-## 📧 Contact
-
-If you have any questions or are interested in our work, please feel free to contact:
-
-- **Junjie She**: [junjieshe@stu.scu.edu.cn](mailto:junjieshe@stu.scu.edu.cn)
-
-## Citation
+## 📝 Citation
 
 If you use SiVT in your research, please cite our paper:
 
 ```bibtex
-@inproceedings{She2026sivt,
-  author    = {She, Junjie and He, Peisong and Qiu, Haonan and Zhu, Leyao and Niu, Weina},
-  title     = {{SiVT}: Sentence-Inspired Video Tokenization with {MLLM} for {AI}-Generated Video Detection},
-  booktitle = {2026 International Joint Conference on Neural Networks (IJCNN)},
-  year      = {2026},
-  month     = {June},
-  pages     = {1--7},
-  publisher = {IEEE},
-  doi       = {10.1109/ijcnn69854.2026.11729937},
-  url       = {https://doi.org/10.1109/ijcnn69854.2026.11729937}
-}
+@INPROCEEDINGS{11729937,
+  author={She, Junjie and He, Peisong and Qiu, Haonan and Zhu, Leyao and Niu, Weina},
+  booktitle={2026 International Joint Conference on Neural Networks (IJCNN)}, 
+  title={SiVT: Sentence-Inspired Video Tokenization with MLLM for AI-Generated Video Detection}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={1-7},
+  keywords={Modeling;Videos;Printing;Color;Signal detection;Visualization;Optical flow;Conferences;Sequential analysis;Artificial intelligence;Video Forensics;AI-generated Video Detection;Multi-modal Large-language Model},
+  doi={10.1109/IJCNN69854.2026.11729937}}
+
 ```
