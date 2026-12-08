@@ -142,6 +142,9 @@ Choose a configuration that fits the model and video context in GPU memory. More
 └── pic/framework.png       # SiVT framework figure
 ```
 
+### MLP Weight
+* [Google Drive]((https://drive.google.com/drive/folders/1LxSSG8P49obFyjNDZdA2VSxu6pWmPoGU?usp=drive_link)).
+
 ## 🔗 Acknowledgments
 
 We sincerely thank the following open-source projects for their contributions to the community:
