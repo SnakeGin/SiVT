@@ -144,7 +144,7 @@ Choose a configuration that fits the model and video context in GPU memory. More
 
 ## 🔗 MLP Weight
 
-* [Google Drive]((https://drive.google.com/drive/folders/1LxSSG8P49obFyjNDZdA2VSxu6pWmPoGU?usp=drive_link)).
+* [Google Drive](https://drive.google.com/drive/folders/1LxSSG8P49obFyjNDZdA2VSxu6pWmPoGU?usp=drive_link).
 
 
 ## 🔗 Acknowledgments
